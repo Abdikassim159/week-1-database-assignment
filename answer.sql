@@ -1,87 +1,51 @@
 -- ============================================================
--- Week 1 Database Assignment
--- Topic: Banking System
+-- Week 2 SQL Assignment
+-- Database: sales
 -- Author: Abdikassim
--- Database: banking_system
 -- ============================================================
 
--- ------------------------------------------------------------
--- 1. CREATE THE DATABASE
--- ------------------------------------------------------------
-CREATE DATABASE banking_system;
+-- Select the database first
+USE sales;
 
 -- ------------------------------------------------------------
--- 2. SELECT THE DATABASE
+-- Question 1: Retrieve Payment Information
+-- Columns: checkNumber, paymentDate, amount
 -- ------------------------------------------------------------
-USE banking_system;
+SELECT checkNumber, paymentDate, amount
+FROM payments;
 
 -- ------------------------------------------------------------
--- 3. CREATE TABLES
+-- Question 2: Find Orders in Process
+-- Columns: orderDate, requiredDate, status
+-- Only "In Process" orders, sorted by orderDate DESC
 -- ------------------------------------------------------------
-
--- Table 1: Customers
-CREATE TABLE customers (
-    customer_id   INT AUTO_INCREMENT PRIMARY KEY,
-    first_name    VARCHAR(50)  NOT NULL,
-    last_name     VARCHAR(50)  NOT NULL,
-    email         VARCHAR(100) UNIQUE NOT NULL,
-    phone         VARCHAR(20),
-    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Table 2: Accounts
-CREATE TABLE accounts (
-    account_id    INT AUTO_INCREMENT PRIMARY KEY,
-    customer_id   INT NOT NULL,
-    account_type  VARCHAR(20) NOT NULL,
-    balance       DECIMAL(12, 2) DEFAULT 0.00,
-    opened_date   DATE NOT NULL,
-    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
-);
-
--- Table 3: Transactions
-CREATE TABLE transactions (
-    transaction_id  INT AUTO_INCREMENT PRIMARY KEY,
-    account_id      INT NOT NULL,
-    transaction_type VARCHAR(20) NOT NULL,
-    amount          DECIMAL(12, 2) NOT NULL,
-    transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (account_id) REFERENCES accounts(account_id)
-);
+SELECT orderDate, requiredDate, status
+FROM orders
+WHERE status = 'In Process'
+ORDER BY orderDate DESC;
 
 -- ------------------------------------------------------------
--- 4. VERIFY THE DATABASE WAS CREATED
+-- Question 3: Find Sales Representatives
+-- Columns: firstName, lastName, email
+-- Only "Sales Rep" job title, sorted by employeeNumber DESC
 -- ------------------------------------------------------------
-SHOW DATABASES;
-SHOW TABLES;
-DESCRIBE customers;
-DESCRIBE accounts;
-DESCRIBE transactions;
+SELECT firstName, lastName, email
+FROM employees
+WHERE jobTitle = 'Sales Rep'
+ORDER BY employeeNumber DESC;
 
 -- ------------------------------------------------------------
--- 5. INSERT SAMPLE DATA (optional, shows tables work)
+-- Question 4: Retrieve Office Information
+-- All columns, all records from offices
 -- ------------------------------------------------------------
-INSERT INTO customers (first_name, last_name, email, phone)
-VALUES
-    ('Alex',   'Kimani',  'alex.kimani@example.com',  '0712345678'),
-    ('Fatuma', 'Hassan',  'fatuma.hassan@example.com', '0723456789'),
-    ('Brian',  'Otieno',  'brian.otieno@example.com',  '0734567890');
-
-INSERT INTO accounts (customer_id, account_type, balance, opened_date)
-VALUES
-    (1, 'Savings',  15000.00, '2024-01-15'),
-    (1, 'Checking',  8500.50, '2024-02-01'),
-    (2, 'Savings',  25000.00, '2024-01-20');
-
-INSERT INTO transactions (account_id, transaction_type, amount)
-VALUES
-    (1, 'Deposit',  5000.00),
-    (1, 'Withdrawal', 2000.00),
-    (2, 'Deposit',  1500.00);
+SELECT * FROM offices;
 
 -- ------------------------------------------------------------
--- 6. SHOW THE DATA
+-- Question 5: Retrieve the Five Cheapest Products
+-- Columns: productName, quantityInStock
+-- Sorted by buyPrice ASC, limited to 5
 -- ------------------------------------------------------------
-SELECT * FROM customers;
-SELECT * FROM accounts;
-SELECT * FROM transactions;
+SELECT productName, quantityInStock
+FROM products
+ORDER BY buyPrice ASC
+LIMIT 5;
